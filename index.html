@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d4f4a">
+<meta name="description" content="Admission registration form for Seshadripuram Institute of Technology, Mysuru.">
+<title>Admission Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to form</a>
+<aside aria-label="Registration progress">
+  <b>Seshadripuram Institute of Technology, Mysuru</b>
+  <h1>Admission registration</h1>
+  <ol id="steps" aria-label="Registration sections">
+    <li data-group="about" aria-current="step"><span>About you</span></li>
+    <li data-group="contact"><span>How to reach you</span></li>
+    <li data-group="study"><span>Your course</span></li>
+  </ol>
+  <div class="bar" role="progressbar" aria-label="Form completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span id="progress"></span>
+  </div>
+  <small>Student project for academic use</small>
+</aside>
+<main id="main">
+  <form id="regForm" action="/api/submit" method="post" novalidate>
+    <div class="honeypot" aria-hidden="true">
+      <label>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <fieldset id="about" class="wizard-step" data-step="0">
+      <legend>About you</legend>
+      <label class="wide" for="name">Full name
+        <input id="name" name="name" autocomplete="name" maxlength="100" required>
+      </label>
+      <label for="dob">Date of birth
+        <input id="dob" name="dob" type="date" autocomplete="bday" required>
+      </label>
+      <label>Gender<select name="gender" required>
+        <option value="">Select</option><option>Female</option><option>Male</option><option>Other</option>
+      </select></label>
+    </fieldset>
+    <fieldset id="contact" class="wizard-step" data-step="1" hidden>
+      <legend>How to reach you</legend>
+      <label for="email">Email
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label for="phone">Mobile number
+        <input id="phone" name="phone" type="tel" pattern="[6-9][0-9]{9}" inputmode="numeric" maxlength="10" autocomplete="tel-national" required>
+      </label>
+      <label class="wide" for="address">Address
+        <textarea id="address" name="address" rows="2" maxlength="500" autocomplete="street-address" required></textarea>
+      </label>
+    </fieldset>
+    <fieldset id="study" class="wizard-step" data-step="2" hidden>
+      <legend>Your course</legend>
+      <label class="wide">Course<select name="course" required>
+        <option value="">Select</option><option>Computer Science</option>
+        <option>Information Science</option><option>Electronics</option>
+      </select></label>
+    </fieldset>
+    <p id="msg" role="alert" aria-live="polite"></p>
+    <div class="step-actions">
+      <button id="backBtn" class="secondary" type="button" hidden>Back</button>
+      <span id="stepCount" aria-live="polite">Step 1 of 3</span>
+      <button id="nextBtn" type="button">Continue</button>
+      <button id="submitBtn" type="submit" hidden>Submit application</button>
+    </div>
+  </form>
+  <section id="result" hidden>
+    <div class="stamp">Received</div>
+    <h2>Acknowledgement slip</h2>
+    <p>Application ID <b id="appId"></b></p>
+    <table id="details"></table>
+    <button id="printBtn" type="button">Print slip</button>
+    <button id="again">New application</button>
+  </section>
+  <noscript><p>This form requires JavaScript for progress and acknowledgement display.</p></noscript>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
